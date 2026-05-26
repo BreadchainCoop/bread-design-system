@@ -57,3 +57,44 @@ Claude Code can read these files automatically and use them to generate Figma de
 The [`CLAUDE.md`](CLAUDE.md) file in this repo is auto-read by Claude Code when you open the project — it contains the condensed critical rules and required tool configuration.
 
 > ⚠️ Never commit your Figma MCP token to this repo. See [`CLAUDE.md`](CLAUDE.md) for token setup instructions.
+
+---
+
+## Keeping the design system docs up to date
+
+**Whenever a new component is added to Figma, or an existing component is updated, the relevant `.md` file in this repo must be updated before the component is used in production designs.**
+
+### What triggers an update
+
+| Change in Figma | File to update |
+|---|---|
+| New component added to the DS file (`OYtf96ROFhou9nHezG5SOD`) | `design-system.md` — add to the relevant section with component key, set key, and variants |
+| New Stacks-specific component or pattern | `apps/stacks.md` |
+| New Solidarity Fund-specific component or pattern | `apps/solidarity-fund.md` |
+| New Safety Net component or pattern | `apps/safety-net.md` |
+| Button variant added or renamed | `design-system.md` → Section 2.1 + `CLAUDE.md` → button table |
+| New nav bar variant or withdrawal module state | `design-system.md` → Section 3 |
+| New color token or Figma paint style | `design-system.md` → Section 1.2 |
+| New text style | `design-system.md` → Section 1.1 |
+| Known gap resolved | `design-system.md` → Section 7 (remove from Known Gaps) |
+| Naming issue fixed in Figma | `design-system.md` → Section 8 (remove from Naming Issues) |
+
+### What to include when adding a component
+
+For every new Figma component, record:
+- **Component name** — exact name as it appears in Figma
+- **DS Page** — which page it lives on (`1:7`, `1:10`, etc.)
+- **Default variant key** — the key used with `importComponentByKeyAsync`
+- **Component set key** — for reference (do not use for import)
+- **Number of variants and their names**
+- **Usage rule** — when to use this component vs. alternatives
+
+### How to find component keys
+
+Use Claude Code with the `figma-use` skill to query the DS file directly:
+
+```
+/figma-use
+List all components on the Buttons page (1:7) of the Bread Design System file
+(OYtf96ROFhou9nHezG5SOD) with their node IDs and component keys.
+```

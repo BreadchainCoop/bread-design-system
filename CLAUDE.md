@@ -85,6 +85,29 @@ The Solidarity Fund (`B6pfKFiU3oVQRq7ACKcTmf`) and Stacks (`CsleaPTgZVQXwkYnfUnU
 
 ---
 
+## Keeping docs in sync with Figma — mandatory rule
+
+> **Whenever a new component is added to Figma or an existing one changes, the relevant `.md` file in this repo must be updated to reflect it.**
+> AI tools rely entirely on this documentation to generate accurate designs. Stale docs = inaccurate AI output.
+
+| What changed in Figma | Update this file |
+|---|---|
+| New shared component in DS file | `design-system.md` — add name, DS page, default variant key, set key, variants |
+| New or updated Stacks component/pattern | `apps/stacks.md` |
+| New or updated Solidarity Fund pattern | `apps/solidarity-fund.md` |
+| New or updated Safety Net component | `apps/safety-net.md` |
+| Button variant added or key changed | `design-system.md` Section 2.1 **and** `CLAUDE.md` button table |
+| New color, text style, or effect style | `design-system.md` Section 1 |
+| Known gap resolved | Remove from `design-system.md` Section 7 |
+
+**To find component keys**, run in Claude Code:
+```
+/figma-use
+List all components on page [page name] of file OYtf96ROFhou9nHezG5SOD with their keys.
+```
+
+---
+
 ## Full documentation
 
 | Document | Contents |
