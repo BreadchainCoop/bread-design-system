@@ -1,0 +1,12 @@
+# Local environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Claude Code local overrides — never commit tokens
+.claude.local
+.mcp.local.json
+
+# OS
+.DS_Store
+Thumbs.db
